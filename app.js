@@ -4,8 +4,8 @@
    {score, reasons[]} contract:
    - Model mode: optional scorer.json (real v4 export:
      logistic_drop_watchlist_platt_calibrated) evaluated in-browser.
-     Public build intentionally ships without scorer.json or fixture;
-     trained weights are withheld pending host clarification.
+     Public model build ships scorer.json per host Discussion clarification
+     772167/772183; no fixture, no competition data download.
    - B1 fallback: transparent heuristic, zero predictive claim.
      Used whenever scorer.json is absent, invalid, synthetic, or its
      validation gate metadata does not pass. The banner always says
@@ -319,7 +319,7 @@ function scorerBanner() {
   return `B1 heuristic fallback — ${state.scorerStatus}. Score is a transparent `
     + `heuristic (waiting 40 + urgency 25 + funding gap 20 + profile `
     + `incompleteness 15), zero predictive claim. Drop the real v4 export `
-    + `Model evidence is in the attached Kaggle notebook and writeup.`;
+    + `Model evidence and deployment are explained in the attached Kaggle notebook and writeup.`;
 }
 
 function render() {
@@ -423,7 +423,7 @@ async function loadScorer() {
     const res = await fetch("scorer.json");
     if (!res.ok) {
       state.scorerStatus = `scorer.json not present (HTTP ${res.status}); `
-        + `trained weights are withheld from this public build pending host clarification`;
+        + `scorer.json could not be loaded from this hosting folder`;
       return;
     }
     const spec = await res.json();

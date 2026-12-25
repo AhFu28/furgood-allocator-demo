@@ -6,7 +6,7 @@
     "synthetic": true,
     "warning": "SYNTHETIC DEMO DATA. Invented shelter and animals for UX skeleton only. Not PetFinder.my data, not real animals, not for training or claims.",
     "profile_fields": "SYNTHETIC invented profile fields (Type/Age months/Quantity/Breed1/Breed2/Gender/Color1-3/MaturitySize/FurLength/Vaccinated/Dewormed/Sterilized/Health/State/Description). Breed and State codes 9xxx are invented demo codes. Not back-filled from competition rows.",
-    "scorer": "Public B1 build: no scorer.json or fixture shipped. Trained weights withheld pending host clarification; B1 heuristic labelled on screen."
+    "scorer": "Public model build loads scorer.json (375 logistic coefficients + Platt calibration) per host Discussion clarification 772167/772183, provided underlying competition data is not offered for download. No competition rows/photos included. Absent/invalid scorer => B1 heuristic fallback labelled on screen."
   },
   "animals": [
     {
