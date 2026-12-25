@@ -310,15 +310,15 @@ function scorerBanner() {
     const calib = v.calibration_platt_outer_oof || {};
     return `Model mode: simpler transparent model — no photo/video/fee inputs — `
       + `Platt-calibrated long-stay proxy (not a prediction for this animal). `
-      + `Outer-OOF PR-AUC ${platt.pr_auc ?? "?"}, recall@top20 ${platt.recall_top20 ?? "?"}, `
-      + `calibration max decile gap ${calib.max_abs_gap ?? "?"}. `
+      + `Outer-OOF PR-AUC ${Number.isFinite(platt.pr_auc) ? platt.pr_auc.toFixed(4) : "?"}, recall@top20 ${Number.isFinite(platt.recall_top20) ? platt.recall_top20.toFixed(4) : "?"}, `
+      + `calibration max decile gap ${Number.isFinite(calib.max_abs_gap) ? calib.max_abs_gap.toFixed(4) : "?"}. `
       + `Blend weights (judgement, of 100): model ${BLEND_WEIGHTS.model}, `
       + `waiting ${BLEND_WEIGHTS.waiting}, urgency ${BLEND_WEIGHTS.urgency}, `
       + `funding gap ${BLEND_WEIGHTS.gap}, profile incompleteness ${BLEND_WEIGHTS.incomplete}.`;
   }
   return `B1 heuristic fallback — ${state.scorerStatus}. Score is a transparent `
     + `heuristic (waiting 40 + urgency 25 + funding gap 20 + profile `
-    + `incompleteness 15), zero predictive claim. Drop the real v4 export `
+    + `incompleteness 15), zero predictive claim. `
     + `Model evidence and deployment are explained in the attached Kaggle notebook and writeup.`;
 }
 
